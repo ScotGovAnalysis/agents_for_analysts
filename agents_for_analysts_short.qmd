@@ -146,7 +146,7 @@ flowchart TB
 - Take actions in external systems
 - Search documents, emails or databases independently
 - Execute code, run analyses or interact with software tools
-- Verify whether their answers are true
+- Verify factual correctness outwith training data
 - Have memory (beyond the conversation history)
 - Work autonomously on multi-step tasks over extended periods
 :::
@@ -298,20 +298,32 @@ flowchart TB
 
 ## Agents in SG{.smaller}
 
-- Copilot Premium to have agent feature
-- "Researcher" , "analyst" agents
-- Still black box. We do not currently have permission to create agents
+
+- Copilot Premium has agent feature
+- **Researcher**:
+   - Accesses work data including emails, meetings, files and chats, plus the web.
+   - Can use third-party data through connectors, including Salesforce, ServiceNow and Confluence.
+- **Analyst**: 
+   - Run python code
+   - Work with data including Excel, csv, databases
+
+
+:::{.incremental}
+- Copilot standard had a lot of similar functionality.
+- No list of available tool.
+- We do not currently have permission to create agents.
+:::
 
 ## Risks{.smaller}
 
-- Agents can interpret instructions in unexpected ways
-- Black box of hidden "outputs" means it is difficult to know what is being passed
+- Agents can interpret instructions in unexpected ways.
+- Black box of hidden "outputs" means it is difficult to know what is being passed within the workflow.
 - Agents only have access to the tools they are given. 
-- Tools that can change system can introduce risks. Need oversight points included
+- Tools that can change system can introduce risks. Need oversight points included.
 
 
 
 ## Environmental footprint{.smaller}
 
-- Standard LLM chatbot queries have ~0.3Wh (~10W for 2 minutes)
+- Standard LLM chatbot queries have ~0.3Wh (~10W lightbulb for 2 minutes)
 - Queries that use agentic workflows 50 -- 500Wh/workflow
