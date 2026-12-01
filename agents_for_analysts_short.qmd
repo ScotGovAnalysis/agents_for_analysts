@@ -142,7 +142,7 @@ flowchart TB
 - Translate, classify and compare information
 - Generate code, analysis plans and draft reports
 - Adapt outputs to different audiences
-- Reason about problems within the information available in the prompt
+- Give a logical response to problems based on the query and training data
 :::
 
 ## What LLMs cannot do {.smaller}
@@ -199,7 +199,8 @@ flowchart TB
 
 flowchart BT
 
-    A["Agent"]
+    A["Agent<br/>
+       System prompt: Who am I?"]
 
     
 
@@ -244,7 +245,8 @@ flowchart BT
 flowchart TB
 
     Q["Query:<br/><br/>What is the weather today in Singapore?"]
-    A["Agent: You are a helpful assistant <br/>
+    A["Agent: <br/>
+      System Prompt: You are a helpful assistant <br/>
       Tools: `get_weather`"]
     T["get_weather: A tool that returns the current weather in a city"] 
     L1["LLM"]
@@ -280,11 +282,11 @@ flowchart TB
     class O3 output_final
 
 ```
-## LLMs as the conductors of agents{.smaller}
+## Agents as an orchestra{.smaller}
 
-- Agents are the orchestrators
-- Agents plan, choose tools, integrate results
-- Only have access to the specified tools
+- LLM: Conductor -- plans, chooses tools, integrates results
+- Instruments: Tools
+- Agent only have access to the specified tools (instruments)
 - Tools can include LLMs
 
 
@@ -315,9 +317,9 @@ flowchart TB
 
 
 :::{.incremental}
-- Copilot standard had a lot of similar functionality.
-- No list of available tool.
-- We do not currently have permission to create agents.
+- Copilot standard has some similar functionality.
+- No list of available tool, no access to system prompts.
+- We do not currently have permission to create custom agents.
 :::
 
 ## Risks{.smaller}
@@ -331,5 +333,7 @@ flowchart TB
 
 ## Environmental footprint{.smaller}
 
-- Standard LLM chatbot queries have ~0.3Wh (~10W lightbulb for 2 minutes)
+- AI uses energy in training and inference
+- Agents and LLM chatbots will differ in energy at inference to generate a response
+- Standard LLM chatbot queries use ~0.3Wh (~10W lightbulb for 2 minutes)
 - Queries that use agentic workflows 50 -- 500Wh/workflow
