@@ -336,4 +336,4 @@ flowchart TB
 - AI uses energy in training and inference
 - Agents and LLM chatbots will differ in energy at inference to generate a response
 - Standard LLM chatbot queries use ~0.3Wh (~10W lightbulb for 2 minutes)
-- Queries that use agentic workflows 50 -- 500Wh/workflow
+- Queries that use agentic workflows 50 -- 500Wh/workflow^[https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai]
