@@ -7,10 +7,16 @@ format:
 
 ## LLMs - overview {.smaller}
 
-- Large language models are powerful autocomplete engines
+- **Large language models**: GPT-6.2 Astra, Claude Opus 5.5, Gemini 4 Neon, Qwen3.8 27B
+- **Not chatbot interfaces**: Chat-GPT, Copilot, Claude, Gemini
+
+
+:::{.incremental}
+- LLMs are powerful autocomplete engines
 - They use "tokens" ~ words
 - **Training** "teaches" the LLM the probabilities of associations between tokens
 - **Inference** generates a response by sequential prediction of the next token given the full context (all previous tokens) 
+:::
 
 
 ## Training{.smaller}
@@ -115,7 +121,7 @@ flowchart TB
     C5 --> LLM
     LLM --> T5
 
-    T5 --> R["Full response<br/><br/>An analyst examines data"]
+    T5 --> R["Full response<br/><br/>An analyst examines the data"]
 
     classDef input fill:#E8F1FA,stroke:#2B6CB0,color:#1A202C
     classDef model fill:#E9D8FD,stroke:#6B46C1,color:#1A202C
@@ -136,7 +142,7 @@ flowchart TB
 - Translate, classify and compare information
 - Generate code, analysis plans and draft reports
 - Adapt outputs to different audiences
-- Reason about problems within the information available in the prompt
+- Give a logical response to problems based on the query and training data
 :::
 
 ## What LLMs cannot do {.smaller}
@@ -146,7 +152,7 @@ flowchart TB
 - Take actions in external systems
 - Search documents, emails or databases independently
 - Execute code, run analyses or interact with software tools
-- Verify whether their answers are true
+- Verify factual correctness outwith training data
 - Have memory (beyond the conversation history)
 - Work autonomously on multi-step tasks over extended periods
 :::
@@ -193,7 +199,8 @@ flowchart TB
 
 flowchart BT
 
-    A["Agent"]
+    A["Agent<br/>
+       System prompt: Who am I?"]
 
     
 
@@ -238,7 +245,8 @@ flowchart BT
 flowchart TB
 
     Q["Query:<br/><br/>What is the weather today in Singapore?"]
-    A["Agent: You are a helpful assistant <br/>
+    A["Agent: <br/>
+      System Prompt: You are a helpful assistant <br/>
       Tools: `get_weather`"]
     T["get_weather: A tool that returns the current weather in a city"] 
     L1["LLM"]
@@ -274,11 +282,11 @@ flowchart TB
     class O3 output_final
 
 ```
-## LLMs as the conductors of agents{.smaller}
+## Agents as an orchestra{.smaller}
 
-- Agents are the orchestrators
-- Agents plan, choose tools, integrate results
-- Only have access to the specified tools
+- LLM: Conductor -- plans, chooses tools, integrates results
+- Instruments: Tools
+- Agent only have access to the specified tools (instruments)
 - Tools can include LLMs
 
 
@@ -298,20 +306,34 @@ flowchart TB
 
 ## Agents in SG{.smaller}
 
-- Copilot Premium to have agent feature
-- "Researcher" , "analyst" agents
-- Still black box. We do not currently have permission to create agents
+
+- Copilot Premium has agent feature
+- **Researcher**:
+   - Accesses work data including emails, meetings, files and chats, plus the web.
+   - Can use third-party data through connectors, including Salesforce, ServiceNow and Confluence.
+- **Analyst**: 
+   - Run python code
+   - Work with data including Excel, csv, databases
+
+
+:::{.incremental}
+- Copilot standard has some similar functionality.
+- No list of available tool, no access to system prompts.
+- We do not currently have permission to create custom agents.
+:::
 
 ## Risks{.smaller}
 
-- Agents can interpret instructions in unexpected ways
-- Black box of hidden "outputs" means it is difficult to know what is being passed
+- Agents can interpret instructions in unexpected ways.
+- Black box of hidden "outputs" means it is difficult to know what is being passed within the workflow.
 - Agents only have access to the tools they are given. 
-- Tools that can change system can introduce risks. Need oversight points included
+- Tools that can change system can introduce risks. Need oversight points included.
 
 
 
 ## Environmental footprint{.smaller}
 
-- Standard LLM chatbot queries have ~0.3Wh (~10W for 2 minutes)
-- Queries that use agentic workflows 50 -- 500Wh/workflow
+- AI uses energy in training and inference
+- Agents and LLM chatbots will differ in energy at inference to generate a response
+- Standard LLM chatbot queries use ~0.3Wh (~10W lightbulb for 2 minutes)
+- Queries that use agentic workflows 50 -- 500Wh/workflow^[https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai]
