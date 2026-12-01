@@ -7,10 +7,16 @@ format:
 
 ## LLMs - overview {.smaller}
 
-- Large language models are powerful autocomplete engines
+- **Large language models**: GPT-6.2 Astra, Claude Opus 5.5, Gemini 4 Neon, Qwen3.8 27B
+- **Not chatbot interfaces**: Chat-GPT, Copilot, Claude, Gemini
+
+
+:::{.incremental}
+- LLMs are powerful autocomplete engines
 - They use "tokens" ~ words
 - **Training** "teaches" the LLM the probabilities of associations between tokens
 - **Inference** generates a response by sequential prediction of the next token given the full context (all previous tokens) 
+:::
 
 
 ## Training{.smaller}
@@ -115,7 +121,7 @@ flowchart TB
     C5 --> LLM
     LLM --> T5
 
-    T5 --> R["Full response<br/><br/>An analyst examines data"]
+    T5 --> R["Full response<br/><br/>An analyst examines the data"]
 
     classDef input fill:#E8F1FA,stroke:#2B6CB0,color:#1A202C
     classDef model fill:#E9D8FD,stroke:#6B46C1,color:#1A202C
